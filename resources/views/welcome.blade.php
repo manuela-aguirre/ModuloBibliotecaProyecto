@@ -120,6 +120,19 @@
                 background: #0c3120;
             }
 
+            .cotec-btn-outline {
+                background: rgba(255,255,255,0.12);
+                color: white;
+                padding: 0.8rem 1.5rem;
+                border: 1px solid rgba(255,255,255,0.45);
+                backdrop-filter: blur(4px);
+            }
+
+            .cotec-btn-outline:hover {
+                background: rgba(255,255,255,0.24);
+                border-color: white;
+            }
+
             .cotec-hero {
                 display: grid;
                 grid-template-columns: 1.08fr 0.92fr;
@@ -514,6 +527,10 @@
                     </div>
 
                     <div class="cotec-actions">
+                        @if (Route::has('catalogo.index'))
+                            <a href="{{ route('catalogo.index') }}" class="cotec-btn cotec-btn-outline">Ver catálogo de libros</a>
+                        @endif
+
                         @if (Route::has('login'))
                             <a href="{{ route('login') }}" class="cotec-btn cotec-btn-light">Iniciar sesión</a>
                         @endif
@@ -533,6 +550,10 @@
                         </p>
 
                         <div class="cotec-cta-row">
+                            @if (Route::has('catalogo.index'))
+                                <a href="{{ route('catalogo.index') }}" class="cotec-btn cotec-btn-outline">Ver catálogo de libros</a>
+                            @endif
+
                             @if (Route::has('login'))
                                 <a href="{{ route('login') }}" class="cotec-btn cotec-btn-light">Iniciar sesión</a>
                             @endif
@@ -654,6 +675,10 @@
                     </div>
 
                     <div class="cotec-actions">
+                        @if (Route::has('catalogo.index'))
+                            <a href="{{ route('catalogo.index') }}" class="cotec-btn cotec-btn-outline">Ver catálogo de libros</a>
+                        @endif
+
                         @if (Route::has('login'))
                             <a href="{{ route('login') }}" class="cotec-btn cotec-btn-light">Iniciar sesión</a>
                         @endif
