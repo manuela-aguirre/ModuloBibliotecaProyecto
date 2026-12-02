@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Autor;
 use App\Models\Genero;
 use App\Models\Libro;
 use App\Models\ListaEspera;
 use App\Models\Reserva;
-use App\Models\Autor;
 use Illuminate\Http\Request;
 
 class CatalogoController extends Controller

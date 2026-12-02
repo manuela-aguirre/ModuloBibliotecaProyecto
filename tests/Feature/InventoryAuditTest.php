@@ -54,8 +54,8 @@ class InventoryAuditTest extends TestCase
 
         $movements = InventoryMovement::query()->where('libro_id', $book->id)->orderBy('id')->get();
 
-        $this->assertSame(['inventario_inicial', 'reserva', 'devolucion'], $movements->pluck('concept')->all());
-        $this->assertSame([1, 0, 1], $movements->pluck('balance')->all());
+        $this->assertSame(['ingreso_ejemplar', 'reserva', 'cambio_estado', 'devolucion'], $movements->pluck('concept')->all());
+        $this->assertSame([1, 0, 0, 1], $movements->pluck('balance')->all());
         $this->assertSame(1, $book->fresh()->stock);
     }
 

@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ejemplar;
-use App\Models\ListaEspera;
 use App\Models\Libro;
+use App\Models\ListaEspera;
 use App\Models\Reserva;
 use App\Services\InventoryService;
+use App\Services\WaitlistService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -140,7 +141,7 @@ class ReservaController extends Controller
         if ($reserva->estado === 'activa') {
             DB::transaction(function () use ($reserva, $inventory) {
                 $reserva->update(['estado' => 'cancelada']);
-                app(\App\Services\WaitlistService::class)->cancelForReservation($reserva);
+                app(WaitlistService::class)->cancelForReservation($reserva);
                 $inventory->changeStatus($reserva->ejemplar, 'disponible', $reserva);
             });
         }
@@ -157,7 +158,7 @@ class ReservaController extends Controller
 
         DB::transaction(function () use ($reserva, $inventory) {
             if ($reserva->estado === 'activa') {
-                app(\App\Services\WaitlistService::class)->cancelForReservation($reserva);
+                app(WaitlistService::class)->cancelForReservation($reserva);
                 $inventory->changeStatus($reserva->ejemplar, 'disponible', $reserva, 'Reserva eliminada.');
             }
 

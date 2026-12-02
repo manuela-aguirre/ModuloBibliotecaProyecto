@@ -6,8 +6,9 @@ use App\Models\Ejemplar;
 use App\Models\Prestamo;
 use App\Models\Reserva;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\LazyCollection;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\Response;
@@ -131,7 +132,7 @@ class ReporteController extends Controller
         };
     }
 
-    private function rows(string $report): \Illuminate\Support\LazyCollection
+    private function rows(string $report): LazyCollection
     {
         return match ($report) {
             'prestamos' => Prestamo::with(['user', 'ejemplares.libro'])

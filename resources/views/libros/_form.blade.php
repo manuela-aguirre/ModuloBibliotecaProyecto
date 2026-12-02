@@ -1,5 +1,5 @@
 <style>
-    .libro-form { max-width: 760px; }
+    .libro-form { max-width: 760px; margin: 0 auto; }
     .libro-form .field { margin-bottom: 1.1rem; }
     .libro-form input[type=text],
     .libro-form input[type=number],

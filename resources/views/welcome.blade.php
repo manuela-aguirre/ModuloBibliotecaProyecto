@@ -45,8 +45,8 @@
             }
 
             .cotec-brand-mark {
-                width: 96px;
-                height: 96px;
+                width: 128px;
+                height: 128px;
                 border-radius: 0;
                 background: transparent;
                 color: #14532d;
@@ -500,7 +500,7 @@
             <div class="cotec-shell">
                 <header class="cotec-topbar">
                     <div class="cotec-brand">
-                        <div class="cotec-brand-mark" style="background: transparent; box-shadow: none; border: none; border-radius: 0; width: 96px; height: 96px;">
+                        <div class="cotec-brand-mark" style="background: transparent; box-shadow: none; border: none; border-radius: 0; width: 128px; height: 128px;">
                             <img
                                 src="{{ file_exists(public_path('build/images/logo-cotecnova.png')) ? asset('build/images/logo-cotecnova.png') : asset('build/images/logo-cotecnova.svg') }}"
                                 alt="Logo COTECNOVA"

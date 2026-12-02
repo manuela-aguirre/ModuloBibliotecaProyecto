@@ -9,6 +9,7 @@ use App\Services\InventoryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class EjemplarController extends Controller
 {
@@ -80,7 +81,7 @@ class EjemplarController extends Controller
         try {
             $libro = $ejemplar->libro;
             $inventory->deleteExemplar($ejemplar);
-        } catch (\Illuminate\Validation\ValidationException $exception) {
+        } catch (ValidationException $exception) {
             return back()->withErrors($exception->errors());
         }
 

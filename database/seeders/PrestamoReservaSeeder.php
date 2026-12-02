@@ -19,6 +19,7 @@ use RuntimeException;
 class PrestamoReservaSeeder extends Seeder
 {
     private $pool;
+
     private User $admin;
 
     public function run(): void
@@ -151,7 +152,7 @@ class PrestamoReservaSeeder extends Seeder
         return $prestamo;
     }
 
-private function reserva(User $user, string $estado, Carbon $fechaRetiro, ?Ejemplar $ejemplar = null): Reserva
+    private function reserva(User $user, string $estado, Carbon $fechaRetiro, ?Ejemplar $ejemplar = null): Reserva
     {
         $ejemplar ??= $this->tomar();
 

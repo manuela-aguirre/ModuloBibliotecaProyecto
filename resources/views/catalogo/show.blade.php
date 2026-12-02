@@ -18,7 +18,6 @@
     <article class="cotec-panel ui-wrap catalogo-detail" aria-labelledby="libro-titulo">
         @include('partials.mensajes')
 
-        @include('catalogo._portada', ['clase' => 'ui-book-cover--detail'])
         <h3 id="libro-titulo" class="ui-title">{{ $libro->titulo }}</h3>
         <p class="ui-muted">
             <span class="font-semibold">Autor(es):</span>
@@ -69,7 +68,7 @@
                     <a href="{{ route('reservas.index') }}" class="ui-btn ui-btn-sm" style="align-self:flex-start;">Ver mis reservas</a>
                 </div>
             @elseif ($disponibles->count() > 0)
-                <form method="POST" action="{{ route('reservas.store', $libro) }}" class="ui-card">
+                <form method="POST" action="{{ route('reservas.store', $libro) }}" class="ui-card ui-form-card">
                     @csrf
                     <div class="ui-muted">
                         Reservarás a nombre de <strong>{{ auth()->user()->name }}</strong>

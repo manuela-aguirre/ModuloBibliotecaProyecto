@@ -33,7 +33,7 @@
         @endif
 
         <div class="libros-toolbar">
-            <form method="GET" action="{{ route('libros.index') }}" class="libros-search" role="search">
+            <form method="GET" action="{{ route('libros.index') }}" class="libros-search ui-form-card" role="search">
                 <label class="sr-only" for="busqueda-libros">Buscar libros</label>
                 <input id="busqueda-libros" type="search" name="q" value="{{ $q }}" placeholder="Título, autor, ISBN, código de barras o signatura">
                 <button class="ui-btn ui-btn-light" type="submit">Buscar</button>

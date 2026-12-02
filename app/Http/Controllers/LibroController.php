@@ -6,9 +6,10 @@ use App\Models\Autor;
 use App\Models\Editorial;
 use App\Models\Genero;
 use App\Models\Libro;
-use Illuminate\Support\Facades\DB;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 
 class LibroController extends Controller
 {
@@ -87,7 +88,7 @@ class LibroController extends Controller
         ];
     }
 
-    private function logAuthorChanges(Libro $libro, array $before, array $after, \App\Models\User $actor, string $event): void
+    private function logAuthorChanges(Libro $libro, array $before, array $after, User $actor, string $event): void
     {
         activity('libros')
             ->performedOn($libro)

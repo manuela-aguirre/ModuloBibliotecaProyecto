@@ -11,7 +11,7 @@
             @endforeach
         </div>
 
-        <form method="GET" action="{{ route('reservas.todas') }}" class="mb-4 flex flex-wrap items-end gap-3">
+        <form method="GET" action="{{ route('reservas.todas') }}" class="ui-form-card mb-4 flex flex-wrap items-end gap-3">
             <input type="hidden" name="estado" value="{{ $estado }}">
             <div class="ui-field mb-0 min-w-[min(100%,18rem)] flex-1">
                 <label class="ui-label" for="reservas-busqueda">Buscar reservas</label>

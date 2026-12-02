@@ -2,7 +2,7 @@
     <x-slot name="header"><h2 class="ui-title">Registrar préstamo</h2></x-slot>
     @include('partials.ui')
 
-    <div class="cotec-panel ui-wrap" style="max-width:560px;">
+    <div class="cotec-panel ui-wrap ui-form-card" style="max-width:560px;">
         @include('partials.mensajes')
 
         <form method="POST" action="{{ route('prestamos.store') }}">
@@ -24,7 +24,7 @@
                 <label class="ui-label" for="observaciones">Observaciones</label>
                 <textarea class="ui-input" id="observaciones" name="observaciones" rows="2">{{ old('observaciones') }}</textarea>
             </div>
-            <div class="ui-inline">
+            <div class="ui-form-actions" style="margin-top:1.25rem;">
                 <button class="ui-btn">Registrar préstamo</button>
                 <a class="ui-btn ui-btn-light" href="{{ route('prestamos.index') }}">Cancelar</a>
             </div>

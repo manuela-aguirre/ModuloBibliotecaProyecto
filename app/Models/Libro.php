@@ -50,34 +50,34 @@ class Libro extends Model
     }
 
     /** Busca por título, ISBN o nombre de autor. */
-     public function scopeBuscar($query, ?string $texto)
-{
-    $terminos = collect(preg_split('/\s+/u', trim((string) $texto), -1, PREG_SPLIT_NO_EMPTY))
-        ->filter()
-        ->unique()
-        ->take(8);
+    public function scopeBuscar($query, ?string $texto)
+    {
+        $terminos = collect(preg_split('/\s+/u', trim((string) $texto), -1, PREG_SPLIT_NO_EMPTY))
+            ->filter()
+            ->unique()
+            ->take(8);
 
-    foreach ($terminos as $termino) {
-        $query->where(function ($q) use ($termino) {
-            $coincidencia = '%'.$termino.'%';
+        foreach ($terminos as $termino) {
+            $query->where(function ($q) use ($termino) {
+                $coincidencia = '%'.$termino.'%';
 
-            $q->where('titulo', 'like', $coincidencia)
-                ->orWhere('isbn', 'like', $coincidencia)
-                ->orWhere('palabras_clave', 'like', $coincidencia)
-                ->orWhereHas('autores', fn ($a) => $a->where('nombre', 'like', $coincidencia))
-                ->orWhereHas('ejemplares', fn ($e) => $e
-                    ->where('codigo_barras', 'like', $coincidencia)
-                    ->orWhere('signatura', 'like', $coincidencia));
-        });
+                $q->where('titulo', 'like', $coincidencia)
+                    ->orWhere('isbn', 'like', $coincidencia)
+                    ->orWhere('palabras_clave', 'like', $coincidencia)
+                    ->orWhereHas('autores', fn ($a) => $a->where('nombre', 'like', $coincidencia))
+                    ->orWhereHas('ejemplares', fn ($e) => $e
+                        ->where('codigo_barras', 'like', $coincidencia)
+                        ->orWhere('signatura', 'like', $coincidencia));
+            });
+        }
+
+        return $query;
     }
 
-    return $query;
-}
-
-public function scopeConTema($query, ?string $tema)
-{
-    return $query->when($tema, fn ($q) => $q->where('palabras_clave', 'like', '%'.$tema.'%'));
-}
+    public function scopeConTema($query, ?string $tema)
+    {
+        return $query->when($tema, fn ($q) => $q->where('palabras_clave', 'like', '%'.$tema.'%'));
+    }
 
     public function scopeConStock($query)
     {

@@ -12,7 +12,10 @@
     .ui-input:focus, .ui-select:focus { border-color: #15803d; outline: 3px solid rgba(21, 128, 61, 0.15); outline-offset: 1px; }
     .ui-field-hint { display: block; margin-top: 0.3rem; color: #64748b; font-size: 0.78rem; line-height: 1.45; }
     .ui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-    .ui-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 720px; }
+    .ui-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 720px; margin: 0 auto; }
+    .ui-form-actions { max-width: 720px; margin: 1rem auto 0; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+    .ui-form-card { width: 100%; max-width: 720px; margin: 0 auto; }
+    .ui-form-toolbar { max-width: 720px; margin: 0 auto 1.25rem; }
     .ui-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .ui-muted { color: #64748b; font-size: 0.8rem; }
     .ui-btn { background: #14532d; color: #fff; padding: 0.55rem 1.1rem; border-radius: 0.75rem; font-weight: 600; font-size: 0.82rem; text-decoration: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }

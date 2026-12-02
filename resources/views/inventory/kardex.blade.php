@@ -9,7 +9,7 @@
             <a class="ui-btn" href="{{ route('inventory.adjust') }}">Ajustar ejemplar</a>
         </div>
 
-        <form method="GET" action="{{ route('inventory.kardex') }}" class="grid gap-3 md:grid-cols-5">
+        <form method="GET" action="{{ route('inventory.kardex') }}" class="ui-form-card grid gap-3 md:grid-cols-5">
             <div class="ui-field">
                 <label class="ui-label" for="libro_id">Libro</label>
                 <select class="ui-select" id="libro_id" name="libro_id" required>

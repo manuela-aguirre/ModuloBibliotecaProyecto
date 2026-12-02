@@ -5,7 +5,7 @@
     @include('partials.ui')
 
     <style>
-        .profile-page { display: grid; gap: 1.25rem; }
+        .profile-page { display: grid; gap: 1.25rem; max-width: 720px; margin: 0 auto; }
         .profile-section { padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; }
         .profile-section h2 { color: #14532d; font-weight: 700; }
         .profile-section p { color: #64748b; }

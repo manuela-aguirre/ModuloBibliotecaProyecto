@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Ejemplar;
 use App\Models\Libro;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;

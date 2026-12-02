@@ -1,15 +1,15 @@
 <?php
 
+use App\Http\Controllers\AdquisicionController;
+use App\Http\Controllers\AuditController;
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EjemplarController;
-use App\Http\Controllers\AuditController;
-use App\Http\Controllers\AdquisicionController;
 use App\Http\Controllers\EjemplarHistoryController;
 use App\Http\Controllers\ImportacionCatalogoController;
 use App\Http\Controllers\InventoryController;
-use App\Http\Controllers\ListaEsperaController;
 use App\Http\Controllers\LibroController;
+use App\Http\Controllers\ListaEsperaController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProveedorController;

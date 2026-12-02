@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ListaEspera;
 use App\Models\Libro;
+use App\Models\ListaEspera;
 use App\Services\WaitlistService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;

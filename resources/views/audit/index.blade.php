@@ -33,7 +33,7 @@
                     <span class="ml-2 ui-badge">Filtros activos</span>
                 @endif
             </summary>
-            <form method="GET" action="{{ route('audit.index') }}" class="grid gap-x-4 gap-y-2 border-t border-slate-200 px-4 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+            <form method="GET" action="{{ route('audit.index') }}" class="ui-form-card grid gap-x-4 gap-y-2 border-t border-slate-200 px-4 pt-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div class="ui-field">
                     <label class="ui-label" for="module">Módulo</label>
                     <select class="ui-select" id="module" name="module">

@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Libro;
 use App\Models\Prestamo;
+use App\Models\Reserva;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
@@ -36,7 +39,7 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function usuarios(\Illuminate\Http\Request $request)
+    public function usuarios(Request $request)
     {
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:150'],
@@ -104,7 +107,7 @@ class DashboardController extends Controller
             'usoCatalogo' => $totalLibros > 0 ? round($prestamosActivos / $totalLibros * 100, 1) : 0,
             'disponibilidadStock' => $totalLibros > 0 ? round($stockSaludable / $totalLibros * 100, 1) : 0,
             'stockSaludable' => $stockSaludable,
-            'reservasActivas' => \App\Models\Reserva::activas()->count(),
+            'reservasActivas' => Reserva::activas()->count(),
             'prestamosUltimos30Dias' => Prestamo::whereBetween('fecha_prestamo', [$desde->toDateString(), $hasta->toDateString()])->count(),
             'masPrestados' => $this->masPrestados($desde, $hasta),
             'demandaPorCarrera' => $this->demandaPorCarrera($desde, $hasta),
@@ -117,7 +120,7 @@ class DashboardController extends Controller
     }
 
     /** Los 5 títulos con más ejemplares prestados en los últimos 30 días. */
-    private function masPrestados(\Illuminate\Support\Carbon $desde, \Illuminate\Support\Carbon $hasta)
+    private function masPrestados(Carbon $desde, Carbon $hasta)
     {
         return DB::table('prestamo_ejemplar')
             ->join('ejemplares', 'ejemplares.id', '=', 'prestamo_ejemplar.ejemplar_id')
@@ -132,7 +135,7 @@ class DashboardController extends Controller
     }
 
     /** Préstamos registrados por carrera durante los últimos 30 días. */
-    private function demandaPorCarrera(\Illuminate\Support\Carbon $desde, \Illuminate\Support\Carbon $hasta)
+    private function demandaPorCarrera(Carbon $desde, Carbon $hasta)
     {
         return DB::table('prestamos')
             ->join('users', 'users.id', '=', 'prestamos.user_id')
@@ -175,7 +178,7 @@ class DashboardController extends Controller
     }
 
     /** Cambia el rol (usuario o bibliotecario) y el límite de préstamos de un usuario. */
-    public function actualizarUsuario(\Illuminate\Http\Request $request, User $usuario)
+    public function actualizarUsuario(Request $request, User $usuario)
     {
         $data = $request->validate([
             'rol' => ['required', 'in:usuario,administrador'],

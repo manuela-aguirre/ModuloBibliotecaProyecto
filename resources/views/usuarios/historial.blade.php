@@ -3,7 +3,7 @@
     @include('partials.ui')
 
     <div class="cotec-panel ui-wrap">
-        <form method="GET" action="{{ route('usuarios.historial') }}" class="ui-inline" style="margin-bottom:1.25rem;">
+        <form method="GET" action="{{ route('usuarios.historial') }}" class="ui-form-actions" style="margin-bottom:1.25rem;">
             <input class="ui-input" style="max-width:280px" name="numero_identificacion"
                    value="{{ request('numero_identificacion') }}" placeholder="Número de identificación" required>
             <button class="ui-btn">Buscar</button>

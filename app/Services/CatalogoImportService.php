@@ -2,12 +2,14 @@
 
 namespace App\Services;
 
-use App\Models\Ejemplar;
 use App\Models\Editorial;
+use App\Models\Ejemplar;
 use App\Models\Genero;
 use App\Models\Libro;
 use App\Models\Ubicacion;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -105,7 +107,7 @@ class CatalogoImportService
             $data = $validator->validated();
             foreach (['fecha_adquisicion', 'fecha_ingreso'] as $dateField) {
                 $data[$dateField] = filled($data[$dateField] ?? null)
-                    ? \Illuminate\Support\Carbon::parse($data[$dateField])->toDateString()
+                    ? Carbon::parse($data[$dateField])->toDateString()
                     : null;
             }
             $ubicacion = filled($data['ubicacion'] ?? null)
@@ -173,7 +175,7 @@ class CatalogoImportService
                 if ($createdBook) {
                     $result['libros_creados']++;
                 }
-            } catch (\Illuminate\Database\QueryException $exception) {
+            } catch (QueryException $exception) {
                 if (Ejemplar::query()->where('codigo_barras', trim($data['codigo_de_barras']))->exists()) {
                     $result['duplicados']++;
                     $this->addIssue($result, "Fila {$rowNumber}: el código de barras {$data['codigo_de_barras']} ya fue importado.");

@@ -2,7 +2,7 @@
     .cotec-topbar { border-bottom: 1px solid #dce8df; background: rgba(255,255,255,.97); box-shadow: 0 4px 16px rgba(15,23,42,.045); }
     .cotec-topbar-inner { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 1rem; max-width: 1440px; min-height: 76px; margin: 0 auto; padding: .65rem 1.5rem; }
     .cotec-brand { display: flex; min-width: 0; align-items: center; gap: .75rem; }
-    .cotec-brand-logo { display: flex; width: 42px; height: 42px; flex: 0 0 42px; align-items: center; justify-content: center; }
+    .cotec-brand-logo { display: flex; width: 56px; height: 56px; flex: 0 0 56px; align-items: center; justify-content: center; }
     .cotec-brand-name { display: flex; flex-direction: column; border-left: 1px solid #dce8df; padding-left: .75rem; line-height: 1.15; }
     .cotec-brand-name span:first-child { color: #64748b; font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .cotec-brand-name span:last-child { color: #14532d; font-size: .92rem; font-weight: 800; letter-spacing: .035em; }
@@ -46,7 +46,7 @@
     @media (max-width: 520px) {
         .cotec-topbar-inner { padding: .55rem .65rem; }
         .cotec-brand { gap: .45rem; }
-        .cotec-brand-logo { width: 36px; height: 36px; flex-basis: 36px; }
+        .cotec-brand-logo { width: 48px; height: 48px; flex-basis: 48px; }
         .cotec-brand-name { padding-left: .5rem; }
         .cotec-brand-name span:last-child { font-size: .78rem; }
         .cotec-topbar-groups { width: 100%; justify-content: space-around; }

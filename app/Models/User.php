@@ -79,10 +79,10 @@ class User extends Authenticatable
         return $reservas + $prestados;
     }
 
-   public function cupoRestante(): int
-{
-    return max(0, ($this->limite_prestamos ?? 3) - $this->cupoUsado());
-}
+    public function cupoRestante(): int
+    {
+        return max(0, ($this->limite_prestamos ?? 3) - $this->cupoUsado());
+    }
 
     public function tieneVencidos(): bool
     {

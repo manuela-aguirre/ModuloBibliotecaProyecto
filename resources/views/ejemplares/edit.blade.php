@@ -4,7 +4,7 @@
 
     <div class="cotec-panel ui-wrap">
         @include('partials.mensajes')
-        <form method="POST" action="{{ route('ejemplares.update', $ejemplar) }}">
+        <form method="POST" action="{{ route('ejemplares.update', $ejemplar) }}" class="ui-form-card">
             @csrf @method('PUT')
             @include('ejemplares._form')
         </form>

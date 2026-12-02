@@ -8,7 +8,7 @@
         <section class="ui-card" aria-labelledby="importar-catalogo-titulo">
             <h3 id="importar-catalogo-titulo" class="text-lg font-semibold text-slate-900">Importar inventario desde archivo</h3>
             <p class="ui-muted">Cada fila representa un ejemplar físico y contiene sus datos de inventario junto con los datos del libro.</p>
-            <form method="POST" action="{{ route('importaciones.catalogo.store') }}" enctype="multipart/form-data" class="space-y-4">
+            <form method="POST" action="{{ route('importaciones.catalogo.store') }}" enctype="multipart/form-data" class="ui-form-card space-y-4">
                 @csrf
                 <div class="ui-field">
                     <label class="ui-label" for="archivo">Archivo CSV, Excel (.xlsx) o PDF</label>

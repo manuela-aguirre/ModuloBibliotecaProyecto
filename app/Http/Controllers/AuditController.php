@@ -6,6 +6,7 @@ use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Spatie\Activitylog\Models\Activity;
 
 class AuditController extends Controller
@@ -91,10 +92,10 @@ class AuditController extends Controller
             $filterSummary[] = 'Usuario: '.($userName ?? '#'.$filters['user']);
         }
         if ($filters['from'] ?? null) {
-            $filterSummary[] = 'Desde: '.\Illuminate\Support\Carbon::parse($filters['from'])->format('d/m/Y');
+            $filterSummary[] = 'Desde: '.Carbon::parse($filters['from'])->format('d/m/Y');
         }
         if ($filters['to'] ?? null) {
-            $filterSummary[] = 'Hasta: '.\Illuminate\Support\Carbon::parse($filters['to'])->format('d/m/Y');
+            $filterSummary[] = 'Hasta: '.Carbon::parse($filters['to'])->format('d/m/Y');
         }
 
         return Pdf::loadView('audit.pdf', [

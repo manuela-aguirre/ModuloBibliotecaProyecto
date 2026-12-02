@@ -19,7 +19,7 @@
             <a class="ui-btn" href="{{ route('prestamos.create') }}"><i class="fa-solid fa-plus"></i> Nuevo préstamo</a>
         </div>
 
-        <form method="GET" action="{{ route('prestamos.index') }}" class="mb-4 flex flex-wrap items-end gap-3">
+        <form method="GET" action="{{ route('prestamos.index') }}" class="ui-form-card mb-4 flex flex-wrap items-end gap-3">
             @if ($estado)<input type="hidden" name="estado" value="{{ $estado }}">@endif
             <div class="ui-field mb-0 min-w-[min(100%,18rem)] flex-1">
                 <label class="ui-label" for="prestamo-busqueda">Buscar préstamos</label>

@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\Libro;
 use App\Models\Editorial;
 use App\Models\Genero;
+use App\Models\Libro;
+use Illuminate\Database\Seeder;
 
 class LibroSeeder extends Seeder
 {

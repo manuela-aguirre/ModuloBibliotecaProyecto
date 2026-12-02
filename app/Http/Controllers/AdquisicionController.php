@@ -8,6 +8,7 @@ use App\Models\Proveedor;
 use App\Models\SolicitudCompra;
 use App\Models\Ubicacion;
 use App\Services\InventoryService;
+use App\Services\WaitlistService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -92,7 +93,7 @@ class AdquisicionController extends Controller
                         'estado' => 'disponible',
                     ], false);
                 }
-                DB::afterCommit(fn () => app(\App\Services\WaitlistService::class)->assignPending($inventory));
+                DB::afterCommit(fn () => app(WaitlistService::class)->assignPending($inventory));
             } elseif ($estadoAnterior === 'solicitada' && $nuevoEstado === 'cancelada'
                 || $estadoAnterior === 'aprobada' && $nuevoEstado === 'cancelada') {
                 $solicitud->update(['estado' => 'cancelada']);

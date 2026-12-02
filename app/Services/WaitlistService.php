@@ -3,8 +3,8 @@
 namespace App\Services;
 
 use App\Models\Ejemplar;
-use App\Models\ListaEspera;
 use App\Models\Libro;
+use App\Models\ListaEspera;
 use App\Models\Reserva;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;

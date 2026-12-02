@@ -5,7 +5,7 @@
     <div class="cotec-panel ui-wrap space-y-5">
         <p class="text-sm text-slate-600">Selecciona el reporte y el formato de archivo que quieres descargar.</p>
 
-        <form method="GET" action="{{ route('reportes.descargar') }}" class="max-w-xl space-y-4">
+        <form method="GET" action="{{ route('reportes.descargar') }}" class="ui-form-card space-y-4">
             <div class="ui-field">
                 <label class="ui-label" for="reporte">Reporte</label>
                 <select class="ui-select" id="reporte" name="reporte" required>

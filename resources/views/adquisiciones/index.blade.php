@@ -18,7 +18,7 @@
         <section class="ui-card" aria-labelledby="nueva-solicitud">
             <h3 id="nueva-solicitud" class="font-semibold text-slate-900">Nueva solicitud de compra</h3>
             <p class="ui-muted">Si el título aún no está en el catálogo, <a href="{{ route('libros.create') }}" class="font-semibold text-green-800 underline">regístralo primero</a>; las copias se crean al marcar el pedido como recibido.</p>
-            <form method="POST" action="{{ route('adquisiciones.store') }}">
+            <form method="POST" action="{{ route('adquisiciones.store') }}" class="ui-form-card">
                 @csrf
                 <div class="ui-form-grid">
                     <h4 class="col-span-full border-b border-slate-200 pb-2 text-sm font-bold uppercase tracking-wide text-green-900">Libro y proveedor</h4>
@@ -75,7 +75,9 @@
                         <textarea class="ui-input" id="observaciones" name="observaciones" rows="2" maxlength="2000">{{ old('observaciones') }}</textarea>
                     </div>
                 </div>
-                <button class="ui-btn" type="submit"><i class="fa-solid fa-plus" aria-hidden="true"></i> Registrar solicitud</button>
+                <div class="ui-form-actions">
+                    <button class="ui-btn" type="submit"><i class="fa-solid fa-plus" aria-hidden="true"></i> Registrar solicitud</button>
+                </div>
             </form>
         </section>
 

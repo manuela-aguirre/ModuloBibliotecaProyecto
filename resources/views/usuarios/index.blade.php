@@ -180,7 +180,7 @@
 
             @include('partials.mensajes')
             @error('rol') <p style="color:#991b1b;font-size:.85rem;padding:0 1.5rem;">{{ $message }}</p> @enderror
-            <form method="GET" action="{{ route('usuarios.index') }}" class="flex flex-wrap items-end gap-3 px-6 py-4">
+            <form method="GET" action="{{ route('usuarios.index') }}" class="ui-form-card flex flex-wrap items-end gap-3 px-6 py-4">
                 <div class="ui-field mb-0 min-w-[min(100%,18rem)] flex-1">
                     <label class="ui-label" for="usuarios-busqueda">Buscar usuarios</label>
                     <input class="ui-input" id="usuarios-busqueda" type="search" name="q" value="{{ $search }}" placeholder="Nombre, correo o identificación">

@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Editorial;
+use Illuminate\Database\Seeder;
 
 class EditorialSeeder extends Seeder
 {

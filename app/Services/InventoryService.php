@@ -6,6 +6,7 @@ use App\Models\Ejemplar;
 use App\Models\InventoryMovement;
 use App\Models\Libro;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -13,6 +14,8 @@ class InventoryService
 {
     public function createExemplar(Libro $libro, array $attributes, bool $processWaitlist = true): Ejemplar
     {
+        $attributes['estado'] ??= 'disponible';
+
         $created = DB::transaction(function () use ($libro, $attributes) {
             $libro = Libro::query()->lockForUpdate()->findOrFail($libro->id);
             $ejemplar = $libro->ejemplares()->create($attributes);
@@ -51,8 +54,7 @@ class InventoryService
         array $attributes,
         ?string $reason = null,
         ?string $eventType = null,
-    ): Ejemplar
-    {
+    ): Ejemplar {
         $updated = DB::transaction(function () use ($ejemplar, $attributes, $reason, $eventType) {
             $libro = Libro::query()->lockForUpdate()->findOrFail($ejemplar->libro_id);
             $ejemplar = Ejemplar::query()->lockForUpdate()->findOrFail($ejemplar->id);
@@ -136,6 +138,7 @@ class InventoryService
                 null,
                 $reference,
             );
+
             return $ejemplar;
         });
 
@@ -419,7 +422,7 @@ class InventoryService
         }
 
         if (in_array($field, ['fecha_adquisicion', 'fecha_ingreso'], true)) {
-            return \Illuminate\Support\Carbon::parse($value)->format('d/m/Y');
+            return Carbon::parse($value)->format('d/m/Y');
         }
 
         if ($field === 'valor') {

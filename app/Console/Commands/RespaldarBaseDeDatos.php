@@ -23,7 +23,7 @@ class RespaldarBaseDeDatos extends Command
             return self::FAILURE;
         }
 
-        $buscador = new ExecutableFinder();
+        $buscador = new ExecutableFinder;
         $binario = collect(['mysqldump', 'mariadb-dump'])->first(fn ($b) => $buscador->find($b));
 
         if (! $binario) {

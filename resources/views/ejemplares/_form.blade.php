@@ -124,7 +124,7 @@
     @endif
 </div>
 
-<div class="ui-inline" style="margin-top:1rem;">
+<div class="ui-form-actions">
     <button class="ui-btn">Guardar ejemplar</button>
     <a class="ui-btn ui-btn-light" href="{{ route('libros.ejemplares.index', $libro) }}">Cancelar</a>
 </div>

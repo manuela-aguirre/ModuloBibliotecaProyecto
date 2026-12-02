@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="cotec-panel" style="padding:1.75rem 1.5rem;">
-        <form method="POST" action="{{ route('libros.update', $libro) }}">
+        <form method="POST" action="{{ route('libros.update', $libro) }}" class="ui-form-card">
             @csrf
             @method('PUT')
             @include('libros._form')

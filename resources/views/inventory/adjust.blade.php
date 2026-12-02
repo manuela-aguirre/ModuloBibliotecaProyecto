@@ -7,7 +7,7 @@
 
         <p class="text-sm text-slate-600">Registre un cambio de estado después de verificar físicamente el ejemplar. Los ejemplares prestados o reservados no se pueden ajustar desde esta pantalla.</p>
 
-        <form method="POST" action="{{ route('inventory.adjust.store') }}" class="space-y-4">
+        <form method="POST" action="{{ route('inventory.adjust.store') }}" class="ui-form-card space-y-4">
             @csrf
             <div class="ui-field">
                 <label class="ui-label" for="ejemplar_id">Ejemplar</label>
@@ -45,7 +45,7 @@
                 <x-input-error :messages="$errors->get('motivo')" class="mt-2" />
             </div>
 
-            <div class="ui-inline">
+            <div class="ui-form-actions" style="margin-top:1.25rem;">
                 <button class="ui-btn">Registrar ajuste</button>
                 <a class="ui-btn ui-btn-light" href="{{ route('inventory.kardex') }}">Volver al kardex</a>
             </div>

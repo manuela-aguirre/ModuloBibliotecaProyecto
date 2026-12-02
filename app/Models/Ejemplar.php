@@ -14,6 +14,7 @@ class Ejemplar extends Model
     protected string $auditLog = 'ejemplares';
 
     public const ESTADOS = ['disponible', 'reservado', 'prestado', 'danado', 'baja'];
+
     public const COLECCIONES = [
         'general' => 'Colección General',
         'reserva' => 'Colección Reserva',

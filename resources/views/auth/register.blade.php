@@ -29,8 +29,8 @@
         }
 
         .cotec-logo-circle {
-            width: 92px;
-            height: 92px;
+            width: 124px;
+            height: 124px;
             background: #ffffff;
             border-radius: 50%;
             display: flex;
@@ -242,7 +242,7 @@
 
                 <!-- Encabezado -->
                 <div class="cotec-header">
-                    <div class="cotec-logo-circle" style="background: transparent; border-radius: 0; border: none; box-shadow: none; width: 88px; height: 88px;">
+                    <div class="cotec-logo-circle" style="background: transparent; border-radius: 0; border: none; box-shadow: none; width: 124px; height: 124px;">
                         <img
                             src="{{ file_exists(public_path('build/images/logo-cotecnova.png')) ? asset('build/images/logo-cotecnova.png') : asset('build/images/logo-cotecnova.svg') }}"
                             alt="Logo COTECNOVA"

@@ -6,7 +6,7 @@
     </x-slot>
 
     <div class="cotec-panel" style="padding:1.75rem 1.5rem;">
-        <form method="POST" action="{{ route('libros.store') }}">
+        <form method="POST" action="{{ route('libros.store') }}" class="ui-form-card">
             @csrf
             @include('libros._form')
         </form>

@@ -98,6 +98,7 @@ class RequerimientosTest extends TestCase
 
         $this->actingAs($this->admin())->post(route('libros.ejemplares.store', $libro), [
             'codigo_barras' => 'NEW-1', 'tipo_material' => 'Libro', 'numero_entrada' => 'E-10',
+            'coleccion' => 'general',
             'paginas' => 320, 'medio_adquisicion' => 'donacion', 'recibido_por' => 'Luisa',
             'fecha_ingreso' => '2026-10-01',
         ])->assertSessionHasNoErrors();
@@ -182,6 +183,11 @@ class RequerimientosTest extends TestCase
             'user_id' => $usuario->id, 'fecha_prestamo' => today(), 'fecha_limite' => today()->addDays(8),
         ]);
         $prestamo->ejemplares()->attach($libro->ejemplares->first()->id, ['estado' => 'prestado']);
+
+        $this->assertDatabaseHas('prestamo_ejemplar', [
+            'prestamo_id' => $prestamo->id,
+            'ejemplar_id' => $libro->ejemplares->first()->id,
+        ]);
 
         $this->actingAs($this->admin())->get(route('dashboard'))
             ->assertOk()->assertSee('Libros más prestados')->assertSee('Libro de prueba');

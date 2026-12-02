@@ -7,8 +7,11 @@ use App\Models\Prestamo;
 use App\Models\Reserva;
 use App\Models\User;
 use App\Services\InventoryService;
+use App\Services\WaitlistService;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use RuntimeException;
 
 class PrestamoController extends Controller
@@ -169,7 +172,7 @@ class PrestamoController extends Controller
             }
 
             $hoy = today();
-            $multa = $prestamo->calcularMultaHasta(\Carbon\CarbonImmutable::today());
+            $multa = $prestamo->calcularMultaHasta(CarbonImmutable::today());
             if ($multa === null) {
                 throw new RuntimeException('Configure el salario mínimo mensual vigente antes de calcular multas.');
             }
@@ -198,7 +201,7 @@ class PrestamoController extends Controller
     public function condonar(Request $request, Prestamo $prestamo)
     {
         $request->validate([
-            'motivo' => ['required', \Illuminate\Validation\Rule::in(array_keys(self::MOTIVOS_CONDONACION))],
+            'motivo' => ['required', Rule::in(array_keys(self::MOTIVOS_CONDONACION))],
         ]);
 
         abort_if(
@@ -238,8 +241,7 @@ class PrestamoController extends Controller
         ?string $observaciones,
         int $adminId,
         InventoryService $inventory,
-    ): void
-    {
+    ): void {
         DB::transaction(function () use ($user, $codigoBarras, $dias, $observaciones, $adminId, $inventory) {
             $ejemplar = Ejemplar::where('codigo_barras', $codigoBarras)->lockForUpdate()->firstOrFail();
 
@@ -278,7 +280,7 @@ class PrestamoController extends Controller
             $inventory->changeStatus($ejemplar, 'prestado', $prestamo);
             $reserva?->update(['estado' => 'retirada']);
             if ($reserva) {
-                app(\App\Services\WaitlistService::class)->fulfillForReservation($reserva);
+                app(WaitlistService::class)->fulfillForReservation($reserva);
             }
 
             $copiesAfter = $prestamo->ejemplares()

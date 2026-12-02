@@ -13,7 +13,7 @@
             <a class="ui-btn ui-btn-light" href="{{ route('adquisiciones.index') }}">Volver a adquisiciones</a>
         </div>
 
-        <form class="ui-card" method="POST" action="{{ route('proveedores.store') }}">
+        <form class="ui-card ui-form-card" method="POST" action="{{ route('proveedores.store') }}">
             @csrf
             <h3 class="font-semibold text-slate-900">Agregar proveedor</h3>
             <div class="ui-form-grid">
@@ -45,13 +45,15 @@
                     </select>
                 </div>
             </div>
-            <button class="ui-btn" type="submit">Guardar proveedor</button>
+            <div class="ui-form-actions">
+                <button class="ui-btn" type="submit">Guardar proveedor</button>
+            </div>
         </form>
 
         <section aria-labelledby="proveedores-registrados">
             <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
                 <h3 id="proveedores-registrados" class="text-lg font-semibold text-slate-900">Proveedores registrados</h3>
-                <form method="GET" action="{{ route('proveedores.index') }}" class="flex flex-wrap items-end gap-2">
+                <form method="GET" action="{{ route('proveedores.index') }}" class="ui-form-card flex flex-wrap items-end gap-2">
                     <div class="ui-field mb-0">
                         <label class="ui-label" for="proveedor-busqueda">Buscar</label>
                         <input class="ui-input" id="proveedor-busqueda" type="search" name="q" value="{{ $search }}" placeholder="Nombre, contacto o correo">

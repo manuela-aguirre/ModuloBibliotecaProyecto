@@ -5,7 +5,7 @@
     <div class="cotec-panel ui-wrap">
         @include('partials.mensajes')
 
-        <form method="POST" action="{{ route('ubicaciones.store') }}" class="ui-toolbar" style="justify-content:flex-start;">
+        <form method="POST" action="{{ route('ubicaciones.store') }}" class="ui-toolbar ui-form-toolbar" style="justify-content:center;">
             @csrf
             <label class="sr-only" for="ubicacion-nombre">Nombre de la ubicación</label>
             <input class="ui-input" id="ubicacion-nombre" style="max-width:280px" name="nombre" placeholder="Ej. Estantería C - Nivel 1" required>
@@ -14,7 +14,7 @@
             <button class="ui-btn" type="submit">Agregar</button>
         </form>
 
-        <form method="GET" action="{{ route('ubicaciones.index') }}" class="mb-4 flex flex-wrap items-end gap-2">
+        <form method="GET" action="{{ route('ubicaciones.index') }}" class="ui-form-card mb-4 flex flex-wrap items-end gap-2">
             <div class="ui-field mb-0 min-w-[min(100%,18rem)] flex-1">
                 <label class="ui-label" for="busqueda-ubicaciones">Buscar ubicación</label>
                 <input class="ui-input" id="busqueda-ubicaciones" type="search" name="q" value="{{ $search }}" placeholder="Nombre o descripción">
