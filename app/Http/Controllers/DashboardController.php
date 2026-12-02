@@ -208,4 +208,16 @@ class DashboardController extends Controller
 
         return back()->with('status', "Usuario {$usuario->name} actualizado.");
     }
+
+    /** Reenvía el enlace de verificación de correo a un usuario pendiente. */
+    public function reenviarVerificacion(User $usuario)
+    {
+        if ($usuario->hasVerifiedEmail()) {
+            return back()->with('status', "El usuario {$usuario->name} ya tiene su correo verificado.");
+        }
+
+        $usuario->sendEmailVerificationNotification();
+
+        return back()->with('status', "Se reenvió el enlace de verificación a {$usuario->email}.");
+    }
 }

@@ -235,7 +235,15 @@
                                         @if ($usuario->email_verified_at)
                                             <span class="usuarios-badge verified">Verificado</span>
                                         @else
-                                            <span class="usuarios-badge pending">Pendiente</span>
+                                            <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;">
+                                                <span class="usuarios-badge pending">Pendiente</span>
+                                                <form method="POST" action="{{ route('usuarios.reenviar-verificacion', $usuario) }}">
+                                                    @csrf
+                                                    <button type="submit" style="background:#fff;color:#14532d;border:1px solid #bbf7d0;border-radius:.55rem;padding:.28rem .6rem;font-size:.73rem;font-weight:600;cursor:pointer;">
+                                                        Reenviar enlace
+                                                    </button>
+                                                </form>
+                                            </div>
                                         @endif
                                     </td>
                                     <td>{{ $usuario->created_at ? $usuario->created_at->format('d/m/Y H:i') : 'Sin fecha' }}</td>

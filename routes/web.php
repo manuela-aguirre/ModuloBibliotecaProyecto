@@ -67,6 +67,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::get('/usuarios', [DashboardController::class, 'usuarios'])->name('usuarios.index');
     Route::get('/usuarios/historial', [PrestamoController::class, 'historial'])->name('usuarios.historial');
     Route::patch('/usuarios/{usuario}', [DashboardController::class, 'actualizarUsuario'])->name('usuarios.update');
+    Route::post('/usuarios/{usuario}/reenviar-verificacion', [DashboardController::class, 'reenviarVerificacion'])->name('usuarios.reenviar-verificacion');
 
     Route::resource('libros', LibroController::class);
 
