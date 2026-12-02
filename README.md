@@ -1,66 +1,80 @@
-# Manual de usuario — Sistema de gestión bibliotecaria
+# Manual de usuario — Biblioteca COTECNOVA (ERP Universitario)
 
-Aplicación web para consultar el catálogo y administrar libros, ejemplares, préstamos, reservas e inventario. Está construida con Laravel y se ejecuta en contenedores Docker mediante Laravel Sail.
+Sistema web para la gestión integral de la **Biblioteca COTECNOVA**. Permite a estudiantes y usuarios consultar el catálogo público, reservar ejemplares, unirse a listas de espera y revisar sus préstamos; y al personal bibliotecario administrar libros, ejemplares físicos, ubicaciones, préstamos, devoluciones, multas, inventario (kardex), adquisiciones, importaciones masivas, reportes y auditoría.
 
-## Contenido
+Está desarrollado con **Laravel**, **Blade**, **Tailwind CSS** y **MySQL**, y se ejecuta mediante **Docker** con **Laravel Sail**.
 
-- [Requisitos](#requisitos)
-- [Instalación con Docker](#instalación-con-docker)
-- [Acceso y cuentas de demostración](#acceso-y-cuentas-de-demostración)
-- [Usuarios, roles y contraseñas](#usuarios-roles-y-contraseñas)
-- [Guía de uso](#guía-de-uso)
-- [Configuración de la biblioteca](#configuración-de-la-biblioteca)
-- [Comandos habituales](#comandos-habituales)
-- [Solución de problemas](#solución-de-problemas)
+---
+
+## Tabla de contenido
+
+1. [Requisitos](#requisitos)
+2. [Instalación y puesta en marcha](#instalación-y-puesta-en-marcha)
+3. [Configuración de correo electrónico (Gmail SMTP)](#configuración-de-correo-electrónico-gmail-smtp)
+4. [Acceso y cuentas de demostración](#acceso-y-cuentas-de-demostración)
+5. [Roles y permisos](#roles-y-permisos)
+6. [Guía de uso para usuarios (Estudiantes)](#guía-de-uso-para-usuarios-estudiantes)
+7. [Guía de uso para personal bibliotecario (Administradores)](#guía-de-uso-para-personal-bibliotecario-administradores)
+8. [Reglas de negocio: préstamos, reservas y multas](#reglas-de-negocio-préstamos-reservas-y-multas)
+9. [Variables de configuración de la biblioteca](#variables-de-configuración-de-la-biblioteca)
+10. [Comandos habituales](#comandos-habituales)
+11. [Prueba de carga (k6)](#prueba-de-carga-k6)
+12. [Solución de problemas](#solución-de-problemas)
+13. [Tecnologías utilizadas](#tecnologías-utilizadas)
+
+---
 
 ## Requisitos
 
-- Docker Desktop o Docker Engine con Docker Compose.
-- Git.
-- En Windows, se recomienda usar WSL2 y ejecutar los comandos desde el sistema de archivos de Linux.
-- Para instalar las dependencias de PHP fuera de Docker: PHP 8.3 o superior y Composer. Si no los tienes, puedes usar el contenedor Composer del paso de instalación.
+- **Docker Desktop** o **Docker Engine** con **Docker Compose**.
+- **Git**.
+- En **Windows**, se recomienda usar **WSL2** (Ubuntu) y trabajar dentro del sistema de archivos de Linux.
+- *(Opcional)* **PHP 8.3+** y **Composer** instalados localmente (si no los tienes, puedes instalar dependencias usando el contenedor de Composer incluido en el paso de instalación).
 
-## Instalación con Docker
+---
 
-### 1. Descargar el proyecto
+## Instalación y puesta en marcha
+
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/manuela-aguirre/ModuloBibliotecaProyecto.git
 cd ModuloBibliotecaProyecto
 ```
 
-### 2. Crear y configurar el entorno
+### 2. Crear y configurar el archivo `.env`
 
 ```bash
 cp .env.example .env
 ```
 
-Abre `.env` y configura la aplicación para usar el servicio MySQL de Docker. En particular, asegúrate de tener estos valores:
+Verifica en `.env` la configuración principal de la aplicación y la base de datos MySQL de Docker:
 
 ```dotenv
-APP_NAME="Biblioteca"
+APP_NAME="Biblioteca COTECNOVA"
 APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://localhost
+APP_LOCALE=es
 APP_PORT=80
 
 DB_CONNECTION=mysql
 DB_HOST=mysql
 DB_PORT=3306
-DB_DATABASE=laravel
+DB_DATABASE=cotecnova
 DB_USERNAME=sail
 DB_PASSWORD=password
 ```
 
-### 3. Instalar dependencias
+### 3. Instalar dependencias de PHP
 
-Con PHP y Composer instalados en el equipo:
+Si tienes PHP y Composer en tu equipo:
 
 ```bash
 composer install
 ```
 
-Como alternativa, instala Composer dentro de Docker:
+O usando Docker sin necesidad de instalar PHP ni Composer localmente:
 
 ```bash
 docker run --rm \
@@ -71,7 +85,7 @@ docker run --rm \
   composer install --ignore-platform-reqs
 ```
 
-### 4. Iniciar Docker y preparar Laravel
+### 4. Levantar contenedores, generar clave y migrar la base de datos
 
 ```bash
 ./vendor/bin/sail up -d
@@ -79,132 +93,215 @@ docker run --rm \
 ./vendor/bin/sail artisan migrate:fresh --seed
 ```
 
-`migrate:fresh --seed` crea las tablas desde cero y carga las cuentas y los datos de demostración. **Elimina todos los datos de la base de datos configurada.** Úsalo solo en una instalación nueva o cuando quieras reiniciar deliberadamente el entorno de pruebas.
+> **Importante:** `migrate:fresh --seed` borra todas las tablas existentes, las vuelve a crear y carga los datos y cuentas de demostración. Úsalo únicamente en instalaciones nuevas o cuando quieras reiniciar el entorno de pruebas.
 
-### 5. Compilar la interfaz
+### 5. Instalar y compilar los recursos del frontend
 
 ```bash
 ./vendor/bin/sail npm install
 ./vendor/bin/sail npm run build
 ```
 
-Abre la aplicación en <http://localhost>. phpMyAdmin está disponible en <http://localhost:8080>; inicia sesión con el nombre de usuario y la contraseña de MySQL configurados en `.env` (`sail` y `password` en el ejemplo anterior).
+### 6. Acceder al sistema
 
-### Puertos ocupados
+- **Aplicación web:** <http://localhost>
+- **phpMyAdmin:** <http://localhost:8080> (inicia sesión con `DB_USERNAME` y `DB_PASSWORD`, por defecto `sail` / `password`).
 
-Si el puerto 80 ya está en uso, cambia `APP_PORT` (por ejemplo, a `8081`) y abre `http://localhost:8081`. Si los puertos 3306 o 8080 están ocupados, puedes cambiar `FORWARD_DB_PORT` o el puerto publicado de phpMyAdmin en `compose.yaml`. Después de editar el entorno, recrea los servicios:
+#### Si algún puerto está ocupado
+Si el puerto `80` ya está en uso, cambia `APP_PORT=8081` y `APP_URL=http://localhost:8081` en `.env`. Si `3306` o `8080` están ocupados, ajusta `FORWARD_DB_PORT` o el puerto de `phpmyadmin` en `compose.yaml`. Luego recrea los contenedores:
 
 ```bash
 ./vendor/bin/sail down
 ./vendor/bin/sail up -d
 ```
 
-## Acceso y cuentas de demostración
+---
 
-Después de cargar los datos de prueba, puedes iniciar sesión en `/login` con cualquiera de estas cuentas:
+## Configuración de correo electrónico (Gmail SMTP)
 
-| Tipo de cuenta | Correo | Contraseña inicial |
-| --- | --- | --- |
-| Personal bibliotecario (administrador) | `test@example.com` | `password` |
-| Usuario (estudiante) | `estudiante@example.com` | `password` |
-| Usuario de prueba para reservas | `rosa.reservas@example.com` | `password` |
+El sistema utiliza correo electrónico para el envío de enlaces de **recuperación de contraseña** (`/forgot-password`) y verificación de cuenta.
 
-Son cuentas públicas de demostración, no cuentas privadas. Cambia sus contraseñas antes de usarlas para cualquier dato real y nunca las publiques en un entorno accesible desde Internet. Al ejecutar de nuevo `migrate:fresh --seed`, se vuelven a crear con estas contraseñas.
+En `.env`, configura tus credenciales de Gmail usando una **Contraseña de aplicación**:
 
-## Usuarios, roles y contraseñas
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=tu_correo@gmail.com
+MAIL_PASSWORD=tu_contraseña_de_aplicacion
+MAIL_FROM_ADDRESS="tu_correo@gmail.com"
+MAIL_FROM_NAME="Biblioteca COTECNOVA"
+```
 
-### Crear una cuenta
-
-Desde `/register`, una persona puede registrarse indicando sus datos de identificación y contacto, correo electrónico, carrera, semestre y una contraseña confirmada. También debe aceptar la política de tratamiento de datos. Los registros nuevos empiezan con el rol **Usuario** y el límite de préstamos predeterminado.
-
-En desarrollo, el correo se configura para guardarse en el registro de Laravel en lugar de enviarse. Si se solicita verificar la dirección o restablecer una contraseña, revisa `storage/logs/laravel.log` para encontrar el mensaje y el enlace generado. Para enviar correos de verdad, configura un servicio de correo en `.env`.
-
-### Roles y permisos
-
-- **Usuario:** consulta el catálogo, gestiona sus reservas y lista de espera, y consulta sus préstamos.
-- **Administrador / personal bibliotecario:** además de las funciones de usuario, accede al panel, gestiona catálogo, ejemplares, préstamos, usuarios, inventario, adquisiciones, importaciones, reportes y auditoría.
-
-El personal autorizado puede cambiar el rol y el límite de préstamos desde **Usuarios**. El límite se configura entre 1 y 10; por defecto es de 3 ejemplares. Un administrador no puede quitarse a sí mismo el rol administrativo.
-
-### Cambiar o recuperar una contraseña
-
-- **Cambiarla con la sesión iniciada:** abre el menú de usuario, entra a **Perfil** y actualiza la contraseña.
-- **Recuperarla:** en `/login`, selecciona el enlace de recuperación e introduce el correo de la cuenta. En desarrollo, el enlace se registra en `storage/logs/laravel.log` porque el correo está configurado para modo local.
-- Las contraseñas se guardan cifradas mediante el mecanismo de Laravel; no se pueden consultar en texto legible. Si no tienes acceso al correo ni una sesión iniciada, pide ayuda al administrador de la instalación.
-
-## Guía de uso
-
-### Consultar el catálogo
-
-El catálogo público está en `/catalogo`. Busca títulos y consulta la información y disponibilidad de cada libro. Si inicias sesión, también puedes solicitar una reserva cuando haya ejemplares disponibles o apuntarte a la lista de espera cuando corresponda. En **Mis reservas** puedes consultar o cancelar tus reservas y revisar las asignaciones de la lista de espera. **Mis préstamos** muestra los préstamos asociados a tu cuenta.
-
-### Operaciones del personal bibliotecario
-
-El personal debe iniciar sesión con una cuenta de rol administrador y una dirección verificada para acceder a las herramientas administrativas.
-
-- **Panel:** muestra indicadores del catálogo, el inventario y los préstamos.
-- **Libros y ejemplares:** administra títulos, autores, editoriales, géneros, copias físicas, códigos de barras, estados y ubicaciones.
-- **Préstamos y reservas:** registra préstamos, entrega reservas, registra devoluciones y gestiona multas.
-- **Usuarios:** busca cuentas, consulta su estado de verificación y ajusta su rol o límite de préstamos.
-- **Inventario:** consulta el kardex y registra ajustes.
-- **Adquisiciones:** administra proveedores y solicitudes de compra. Al recibir una solicitud aprobada, registra los ejemplares correspondientes.
-- **Importaciones:** carga inventario mediante CSV, XLSX o PDF digital usando las plantillas disponibles en la pantalla de importación. Los PDF escaneados no se procesan. Los códigos de barras repetidos se omiten y se informan.
-- **Reportes y auditoría:** consulta la actividad y descarga reportes disponibles en CSV, PDF o Excel.
-
-### Reglas generales de préstamos y reservas
-
-La duración predeterminada de un préstamo es de 8 días de servicio. El cálculo de multas excluye domingos, festivos nacionales de Colombia y fechas locales de cierre. La colección General aplica el 1 % del SMDLV por día de servicio; Reserva y Otras colecciones aplican el 2 %. La lista de espera se atiende por orden de llegada y, cuando se libera un ejemplar, puede asignarse automáticamente una reserva a la siguiente persona elegible.
-
-## Configuración de la biblioteca
-
-Estas variables opcionales se configuran en `.env`:
-
-| Variable | Uso |
-| --- | --- |
-| `BIBLIOTECA_DIAS_PRESTAMO` | Días de servicio del préstamo (por defecto, 8). |
-| `BIBLIOTECA_DIAS_MAX_RESERVA` | Máximo de días para retirar una reserva (por defecto, 3). |
-| `BIBLIOTECA_DIAS_RETIRO_LISTA_ESPERA` | Días para retirar una reserva originada desde la lista de espera (por defecto, 2). |
-| `BIBLIOTECA_SMLMV` | Valor del salario mínimo mensual usado para calcular multas. |
-| `BIBLIOTECA_DIAS_CIERRE` | Fechas locales de cierre, separadas por comas y en formato `YYYY-MM-DD`. |
-
-Al cambiar valores de entorno, Laravel puede conservar configuración en caché. Para limpiarla:
+### Cómo generar la Contraseña de aplicación en Gmail
+1. Ingresa a tu cuenta de Google → **Seguridad**.
+2. Activa la **Verificación en 2 pasos** (requisito obligatorio de Google).
+3. En el buscador de la cuenta escribe **Contraseñas de aplicaciones**.
+4. Crea una nueva clave (por ejemplo, con nombre `COTECNOVA`) y copia los 16 caracteres sin espacios en `MAIL_PASSWORD`.
+5. Limpia la caché de configuración de Laravel:
 
 ```bash
 ./vendor/bin/sail artisan config:clear
 ```
 
+> **Modo solo local (sin SMTP real):** Si prefieres no enviar correos reales durante pruebas, cambia `MAIL_MAILER=log` en `.env`. Los mensajes y enlaces generados quedarán guardados al final de `storage/logs/laravel.log`.
+
+---
+
+## Acceso y cuentas de demostración
+
+Tras ejecutar `migrate:fresh --seed`, puedes iniciar sesión en `/login` con las siguientes cuentas de prueba:
+
+| Tipo de cuenta | Correo | Contraseña |
+| --- | --- | --- |
+| Personal bibliotecario (Administrador) | `test@example.com` | `password` |
+| Usuario (Estudiante) | `estudiante@example.com` | `password` |
+| Usuario de prueba para reservas | `rosa.reservas@example.com` | `password` |
+
+> Estas cuentas son únicamente para demostración local. Cambia sus contraseñas antes de usar el sistema con datos reales.
+
+---
+
+## Roles y permisos
+
+| Rol | Alcance y funciones principales |
+| --- | --- |
+| **Visitante (sin sesión)** | Puede ver la página de inicio (`/`), consultar el catálogo público (`/catalogo`), ver la ficha de cada libro (`/catalogo/{libro}`) y leer la política de tratamiento de datos (`/politica-datos`). |
+| **Usuario (Estudiante)** | Además de consultar el catálogo, puede solicitar reservas, anotarse en listas de espera, consultar **Mis reservas** (`/mis-reservas`), consultar **Mis préstamos** (`/mis-prestamos`) y editar su perfil (`/profile`). |
+| **Administrador / Bibliotecario** | Acceso completo al panel (`/dashboard`) y a todos los módulos operativos: libros, ejemplares, ubicaciones, préstamos, devoluciones, multas, reservas, usuarios, inventario/kardex, adquisiciones, proveedores, importación masiva, reportes y auditoría. |
+
+- Los administradores pueden cambiar el rol y el **límite de préstamos** (entre 1 y 10 ejemplares; por defecto 3) desde **Usuarios** (`/usuarios`).
+- Por seguridad, un administrador no puede quitarse a sí mismo el rol administrativo.
+
+---
+
+## Guía de uso para usuarios (Estudiantes)
+
+### 1. Registro e inicio de sesión
+- **Crear cuenta (`/register`):** Completa tu nombre, tipo y número de identificación (`CC` o `TI`), teléfono (opcional), carrera o programa, semestre, correo electrónico y contraseña. Debes aceptar la autorización de tratamiento de datos (Ley 1581 de 2012).
+- **Iniciar sesión (`/login`):** Ingresa tu correo y contraseña. Puedes marcar *Recordarme* para mantener la sesión activa.
+- **Recuperar contraseña (`/forgot-password`):**
+  1. Haz clic en *¿Olvidaste tu contraseña?* desde `/login`.
+  2. Ingresa tu correo y presiona **Enviar enlace de recuperación**.
+  3. Abre el enlace recibido en tu correo (`/reset-password/{token}`), escribe y confirma tu nueva contraseña.
+  4. El sistema te redirigirá al login mostrando el mensaje **"Se ha reestablecido la contraseña"**.
+
+### 2. Consultar el catálogo (`/catalogo`)
+- Busca libros por título, autor, ISBN, editorial o categoría.
+- Haz clic en un libro para ver su ficha detallada (`/catalogo/{libro}`) y la disponibilidad de sus ejemplares físicos.
+
+### 3. Reservar un libro o entrar a lista de espera
+- Si el libro tiene ejemplares disponibles, presiona **Reservar** para apartar un ejemplar.
+- Si todos los ejemplares están prestados, puedes unirte a la **Lista de espera**. Cuando un ejemplar sea devuelto, se asignará por orden de llegada.
+- En **Mis reservas** (`/mis-reservas`) puedes revisar el estado de tus reservas activas, consultar asignaciones de lista de espera o cancelar una reserva si ya no la necesitas.
+
+### 4. Consultar préstamos y perfil
+- En **Mis préstamos** (`/mis-prestamos`) puedes ver tus préstamos activos, fechas límite de devolución, historial y multas asociadas.
+- En **Perfil** (`/profile`) puedes actualizar tus datos personales, cambiar tu contraseña o eliminar tu cuenta.
+
+---
+
+## Guía de uso para personal bibliotecario (Administradores)
+
+> Para acceder a las vistas administrativas es necesario iniciar sesión con una cuenta de rol **Administrador** y correo verificado.
+
+### 1. Panel principal (`/dashboard`)
+Muestra indicadores generales del estado de la biblioteca: catálogo, disponibilidad de inventario, préstamos activos y movimientos recientes.
+
+### 2. Libros, ejemplares y ubicaciones
+- **Libros (`/libros`):** Crea, edita o elimina fichas bibliográficas (título, autor, editorial, ISBN, categoría/género, colección, etc.).
+- **Ejemplares (`/libros/{libro}/ejemplares`):** Administra las copias físicas de cada libro, su código de barras, estado y ubicación física.
+- **Historial del ejemplar (`/ejemplares/{ejemplar}/historial`):** Consulta la trazabilidad completa de préstamos y movimientos de una copia específica.
+- **Ubicaciones (`/ubicaciones`):** Crea y administra estantes, salas o secciones donde se almacenan los ejemplares.
+
+### 3. Préstamos y devoluciones (`/prestamos`)
+- **Registrar préstamo (`/prestamos/nuevo`):** Selecciona el usuario y el ejemplar disponible para generar el préstamo.
+- **Registrar devolución:** Marca el préstamo como devuelto; si hubo retraso, el sistema calcula automáticamente la multa correspondiente.
+- **Gestión de multas:** Desde el listado de préstamos puedes registrar el **pago de una multa** o **condonarla** según criterio administrativo.
+
+### 4. Reservas (`/reservas`)
+- Visualiza todas las reservas realizadas por los usuarios.
+- Registra observaciones sobre una reserva.
+- **Entregar reserva:** Convierte una reserva activa en un préstamo formal cuando el usuario se presenta a retirar el libro.
+
+### 5. Usuarios (`/usuarios`)
+- Busca usuarios registrados y revisa su estado de verificación.
+- Cambia el rol (Usuario / Administrador) y ajusta el límite máximo de préstamos por usuario (1 a 10).
+- Consulta el **historial general de préstamos por usuario** (`/usuarios/historial`).
+
+### 6. Inventario y Kardex
+- **Kardex (`/inventario/kardex`):** Consulta las entradas, salidas y saldos históricos de los ejemplares.
+- **Ajustes de inventario (`/inventario/ajustes`):** Registra altas, bajas o correcciones manuales de inventario con su respectiva justificación.
+
+### 7. Adquisiciones y Proveedores
+- **Proveedores (`/proveedores`):** Administra el directorio de proveedores (crear, editar, eliminar).
+- **Solicitudes de adquisición (`/adquisiciones`):** Registra solicitudes de compra, actualiza su estado (aprobada, rechazada, recibida) y da ingreso a los nuevos ejemplares al recibir una solicitud aprobada.
+
+### 8. Importación masiva de catálogo (`/importaciones/catalogo`)
+Permite cargar múltiples libros y ejemplares en lote mediante archivos **CSV**, **XLSX** o **PDF digital**:
+- Descarga las plantillas oficiales directamente desde la pantalla (`plantilla.csv`, `plantilla.xlsx`, `plantilla.pdf`).
+- Los archivos PDF escaneados (imagen sin texto seleccionable) no se procesan.
+- Los códigos de barras duplicados se omiten automáticamente y se reportan al finalizar la importación.
+
+### 9. Reportes y Auditoría
+- **Reportes (`/reportes`):** Consulta y descarga informes de **Préstamos**, **Inventario** y **Reservas** en formato **CSV**, **PDF** o **Excel**.
+- **Auditoría (`/auditoria`):** Revisa el registro detallado de acciones realizadas en el sistema (con soporte para exportar en PDF desde `/auditoria/pdf`).
+
+---
+
+## Reglas de negocio: préstamos, reservas y multas
+
+- **Duración de préstamo:** 8 días de servicio por defecto.
+- **Plazo para retirar una reserva:** 3 días por defecto (2 días si la reserva se asignó desde la lista de espera).
+- **Cálculo de multas:**
+  - Excluye **domingos**, **festivos nacionales de Colombia** y **días locales de cierre** configurados.
+  - Colección **General**: 1 % del SMDLV por día de servicio de retraso.
+  - Colección **Reserva** y **Otras colecciones**: 2 % del SMDLV por día de servicio de retraso.
+- **Lista de espera:** Se atiende estrictamente por orden de llegada. Al devolverse un ejemplar, puede asignarse automáticamente una reserva al siguiente usuario elegible.
+
+---
+
+## Variables de configuración de la biblioteca
+
+Estas variables opcionales se ajustan en `.env`:
+
+| Variable | Descripción | Valor por defecto |
+| --- | --- | --- |
+| `BIBLIOTECA_DIAS_PRESTAMO` | Días de servicio de cada préstamo. | `8` |
+| `BIBLIOTECA_DIAS_MAX_RESERVA` | Días máximos para retirar una reserva normal. | `3` |
+| `BIBLIOTECA_DIAS_RETIRO_LISTA_ESPERA` | Días para retirar una reserva asignada desde lista de espera. | `2` |
+| `BIBLIOTECA_SMLMV` | Salario mínimo mensual legal vigente usado para calcular multas. | `1750905` |
+| `BIBLIOTECA_SMDLV` | Salario mínimo diario (si es `0`, se calcula desde `BIBLIOTECA_SMLMV`). | `0` |
+| `BIBLIOTECA_DIAS_CIERRE` | Fechas locales de cierre separadas por comas (`YYYY-MM-DD`). | *(vacío)* |
+
+> Después de modificar cualquier valor en `.env`, ejecuta `./vendor/bin/sail artisan config:clear`.
+
+---
+
 ## Comandos habituales
 
-Ejecuta estos comandos desde la carpeta del proyecto:
+Ejecútalos desde la raíz del proyecto:
 
 ```bash
-./vendor/bin/sail up -d                    # iniciar los contenedores
-./vendor/bin/sail ps                       # revisar su estado
-./vendor/bin/sail down                     # detenerlos; conserva la base de datos
-./vendor/bin/sail artisan migrate:status   # consultar el estado de las migraciones
-./vendor/bin/sail artisan route:list       # listar las rutas
-./vendor/bin/sail artisan test             # ejecutar las pruebas
-./vendor/bin/sail artisan kardex:inicializar # inicializar el kardex en una base existente
+./vendor/bin/sail up -d                       # Iniciar los contenedores
+./vendor/bin/sail ps                          # Ver estado de los servicios
+./vendor/bin/sail down                        # Detener contenedores (conserva los datos)
+./vendor/bin/sail artisan migrate             # Aplicar nuevas migraciones
+./vendor/bin/sail artisan migrate:status      # Ver estado de las migraciones
+./vendor/bin/sail artisan config:clear        # Limpiar caché de configuración
+./vendor/bin/sail artisan route:list          # Listar todas las rutas
+./vendor/bin/sail artisan test                # Ejecutar la suite de pruebas
+./vendor/bin/sail artisan kardex:inicializar  # Inicializar kardex en una base existente
 ```
 
-En una base existente, aplica cambios de esquema con `./vendor/bin/sail artisan migrate`. Si la base ya tiene inventario y aún no se ha inicializado el kardex, ejecuta `kardex:inicializar` una vez; el comando es idempotente y no reconstruye movimientos históricos anteriores.
+> **Precaución:** No utilices `docker compose down -v`, ya que elimina los volúmenes de Docker y borrará la base de datos MySQL.
 
-Los datos de MySQL persisten en un volumen de Docker aunque detengas los contenedores con `sail down`. No uses `docker compose down -v` para detener el proyecto: esa opción elimina también los volúmenes y puede borrar la base de datos.
+---
 
-## Solución de problemas
+## Prueba de carga (k6)
 
-- **No conecta con MySQL:** confirma que `DB_CONNECTION=mysql`, `DB_HOST=mysql` y los datos de `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` coincidan con `.env`; luego revisa `./vendor/bin/sail ps`.
-- **El puerto ya está ocupado:** cambia `APP_PORT` o `FORWARD_DB_PORT` en `.env`, según el servicio afectado, y reinicia los contenedores.
-- **La página muestra errores después de cambiar `.env`:** ejecuta `./vendor/bin/sail artisan config:clear`.
-- **La aplicación no carga estilos o scripts:** vuelve a ejecutar `./vendor/bin/sail npm install` y `./vendor/bin/sail npm run build`.
-- **No aparece el correo de recuperación:** en el entorno local no se envía; busca el enlace en `storage/logs/laravel.log`.
-- **Necesitas reiniciar la base de demostración:** `./vendor/bin/sail artisan migrate:fresh --seed` la reconstruye y borra todo su contenido. Asegúrate de no tener datos que quieras conservar.
-
-## Prueba de carga de lectura
-
-El script `stress.js` usa k6 para recorrer las pantallas públicas, las páginas del usuario autenticado y las vistas administrativas. Mantiene el perfil de carga gradual de 10 a 50 usuarios virtuales durante tres minutos. Cada usuario inicia sesión una vez y luego consulta una pantalla por iteración. La prueba incluye un inicio de sesión para abrir cada sesión, pero no crea préstamos, reservas, libros ni otros registros del negocio.
-
-Instala k6 en WSL, inicia la aplicación y usa una base local con al menos un libro, un usuario verificado y un administrador verificado. Desde la raíz del proyecto, introduce las credenciales de las cuentas de prueba y ejecuta:
+El archivo `stress.js` ejecuta una prueba de carga de lectura con **k6** recorriendo rutas públicas, rutas de usuario autenticado y vistas administrativas (10 a 50 usuarios virtuales durante 3 minutos).
 
 ```bash
 read -rp "Correo del usuario de prueba: " K6_USER_EMAIL
@@ -221,8 +318,28 @@ k6 run \
   stress.js
 ```
 
-Si la aplicación usa otro puerto, reemplaza `http://localhost` en `BASE_URL`, por ejemplo `http://localhost:8081`. El script falla explícitamente si faltan las credenciales, no puede iniciar sesión o el catálogo no tiene libros para probar la ficha. Ejecuta esta carga solo contra tu entorno local o uno de pruebas autorizado; no contra producción.
+> Ejecuta esta prueba únicamente en entornos locales o de pruebas autorizados, nunca en producción.
 
-## Tecnologías
+---
 
-Laravel · Laravel Sail · Docker · MySQL · Blade · Tailwind CSS · Vite
+## Solución de problemas
+
+- **Los correos de recuperación no llegan a Gmail:**
+  - Verifica que `MAIL_MAILER=smtp`, `MAIL_SCHEME=smtp`, `MAIL_HOST=smtp.gmail.com` y `MAIL_PORT=587` estén bien escritos en `.env`.
+  - Asegúrate de usar una **Contraseña de aplicación** de Google (no tu contraseña normal de Gmail).
+  - Ejecuta `./vendor/bin/sail artisan config:clear`.
+- **El enlace del correo apunta a otro puerto (ej. `:8000`):**
+  - Actualiza `APP_URL=http://localhost` (o el puerto que uses) en `.env` y ejecuta `./vendor/bin/sail artisan config:clear`.
+- **Los cambios visuales o estilos no se reflejan:**
+  - Ejecuta `./vendor/bin/sail npm run build` y `./vendor/bin/sail artisan view:clear`.
+- **Error de conexión a la base de datos al iniciar:**
+  - Verifica que el contenedor `mysql` esté activo con `./vendor/bin/sail ps` y que `DB_HOST=mysql` coincida en `.env`.
+
+---
+
+## Tecnologías utilizadas
+
+- **Backend:** PHP 8.3 · Laravel · Laravel Breeze · Spatie Activitylog
+- **Frontend:** Blade · Tailwind CSS · Alpine.js · Vite
+- **Base de datos e infraestructura:** MySQL 8.4 · Docker · Laravel Sail · phpMyAdmin
+- **Exportación e importación:** DomPDF · PhpSpreadsheet · PDFParser

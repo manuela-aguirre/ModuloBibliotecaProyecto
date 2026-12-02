@@ -236,6 +236,18 @@
             margin-top: 0.4rem;
         }
 
+        .cotec-status {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #15803d;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+            text-align: center;
+        }
+
         @media (max-width: 480px) {
             .cotec-header { padding: 2rem 1.25rem; }
             .cotec-body { padding: 1.5rem; }
@@ -267,6 +279,12 @@
 
                     <h2>Iniciar sesión</h2>
                     <p class="welcome">¡Bienvenido de nuevo! Ingresa tus datos para acceder a tu cuenta.</p>
+
+                    @if (session('status'))
+                        <div class="cotec-status">
+                            {{ session('status') }}
+                        </div>
+                    @endif
 
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
